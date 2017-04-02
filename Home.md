@@ -1,12 +1,19 @@
 # Welcome to the GLFW3.NET wiki!
 
-## 1. Introduction
-The projects generates the bindings which are only half usable.
-Reason for that is that the C-API uses headers from other API's which are not included in GLFW like OpenGL and Vulkan.
-Therefore the bindings provide only names for the various unknown types, which can easily be changed to the type names from the binding you're using for OpenGL or Vulkan.
+## 1. Get started
+To get started follow the steps on readme. If you already followed them you're ready to go.
 
-## 2. Usage
-1. Change the type mappings for the extension bindings if it's needed (e.g SurfaceKHR is named in your Vulkan binding only Surface)
-2. Build the project
-3. Run the project
-4. Use the generated bindings with your bindings of OpenGL or Vulkan
+## 2. Use the binding
+Before using anything of glfw you must have to call ```glfw.Init ()```.
+Even tough it's already _static_ initialized as soon as you make _any_ call to the library it could still result in seg faults if the first call goes for example to ```Glfw.createWindow (...)```!
+
+To acquire a window simply create one with the class Window or GLFWwindow:
+The following example shows some classic usage of glfw.
+F# Code:
+```
+//Create a window with the oop binding
+let window = new Window(500, 500, "Glfw test window")
+//You need to be notified if the size changed? 
+//Simply add a handler to the Size changed event
+do window.SizeChanged.Add (fun window width height -> printfn "Size changed! New width %A, new height %A" width height)
+```
