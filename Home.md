@@ -15,5 +15,5 @@ F# Code:
 let window = new Window(500, 500, "Glfw test window")
 //You need to be notified if the size changed? 
 //Simply add a handler to the Size changed event
-do window.SizeChanged.Add (fun window width height -> printfn "Size changed! New width %A, new height %A" width height)
+do window.SizeChanged.Add (fun args -> printfn "Size changed! New width %A, new height %A" args.width args.height)
 ```
